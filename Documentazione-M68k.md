@@ -18,6 +18,7 @@ a0,a1,a2,a3,a4,a5,a6,a7
 ```
 gli altri sono speciali, come registro 0 dove sono contenuti solo zeri, il registro 1 e 31 etc...
 **ATTENZIONE**, i registri a, sono di tipo address, non supportano le operazioni aritmetiche
+
 I valori numerici in formato **decimale** sono rappresentati aggiungendo un `#` prima del numero, mentre il registro è scritto direttamente
 ```assembly
 add #22,d6
