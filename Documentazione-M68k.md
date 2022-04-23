@@ -173,3 +173,49 @@ neg d0
 ;dopo:  d0 = -100 
 ```
 
+# Comandi branch e comparazione
+Questi comandi vengono usati per mettere a confronto un registro ad un altro registro, o ad un numero immediato, per poi andare nella label se la condizione è vera.
+
+In m68k la comparazione e branch vengono effettuati in comandi separati. Il primo ,`cmp`, mette a confronto due valori, poi con i vari comandi di branch, si decide a quale label andare. 
+
+Ci sono due comandi di comparazione, quello rispetto due valori `cmp`, e quello rispetto allo zero `tst`. Questi comandi accettano l'utilizzo di `.l` `.w` `.b`
+
+```assembly
+tst <registro>
+; comparazione con 0
+
+cmp <registro/numero>, <registro>
+; comparazione di due valori 
+```
+## Comandi di branch
+Una volta settati i valori da comparare, possiamo fare il confronto vero e proprio con i comandi di branch, questi andranno a controllare i dati del CCR e "salteranno" alla label data se la comparazione è vera. Tutti hanno sintassi:
+```assembly
+comando <label>
+```
+
+* `beq` a == b
+* `bne` a != b
+* `blt` a < b
+* `ble` a <= b
+* `bgt` a > b
+* `bge` a >= b
+
+## Comandi di branch speciali
+In oltre ci sono altri comandi di branch "speciali", molti comandi in m68k, una volta eseguiti, comparano il registro destinazione con lo 0, in oltre tengono conto anche del segno del numero, se c'è stato un overflow, etc... Queste informazioni vengono salvate nel CCR, ed oltre ai comandi di branch precedenti, come i precedenti comandi di branch, hanno sintassi: 
+```assembly
+comando <label>
+```
+e sono:
+* `bmi` se un valore è negativo
+* `bpl` se un valore è positivo
+* `bcs` se dopo aver fatto un operazione aritmetica su numeri unsigned, se c'è stato riporto nella cifra più a sinistra (più significativa), per esempio, prendendo un byte per numero, si fa `255 + 9`, il risultato sarà `8`, perchè `264` è più grande del numero massimo rappresentabile da un byte, che è 255, se ciò è accaduto, allora si dice che c'è stato **riporto**. vale anche se un numero va da positivo a negativo, es: 1-3 sarà 254. 
+* `bcc` come bcs, ma se **NON** c'è stato riporto
+* `bvc` come bcc, ma con numeri signed
+* `bvs` come bcs, ma con numeri signed
+
+
+## Branch incondizionato
+Se si vuole andare alla label senza confronti, utile nei loop.
+`assembly
+b <label>
+`
