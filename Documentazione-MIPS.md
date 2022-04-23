@@ -220,11 +220,50 @@ Setta nel registro `lo` il valore del registro
 ```assembly
 mtlo <registro/numero>
 
-mflo $s0
+mtlo $s0
 ;lo = s0
-mflo 50
+mtlo 50
 ;lo = 50
 ```
 
 ### exg 
    TODO
+
+# Comandi branch e comparazione
+Questi comandi vengono usati per mettere a confronto un registro ad un altro registro, o ad un numero immediato, per poi andare nella label se la condizione è vera.
+## Comparazione con lo 0, hanno sintassi del tipo:
+```
+comando <registro>, <label>
+```
+```c
+beqz //a == 0
+bnez //a != 0
+bgez //a >= 0
+bgtz //a > 0
+blez //a <= 0
+bltz // a < 0
+```
+Esempio:
+```assembly
+bgtz $s0, maggiore_zero
+```
+## Comparazione tra valori
+comparano due registri tra di loro e vanno alla label se la condizione è vera.
+Hanno sintassi del tipo:
+```
+comando <registro>, <registro>, <label>
+```
+```
+bne //a != b
+beq //a == b
+bge //a >= b
+bgt //a > b
+ble //a <= b
+blt // a < b
+```
+Esempio:
+```assembly
+beq $s1, $s2, label_uguali
+```
+
+
