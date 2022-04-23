@@ -219,3 +219,87 @@ Se si vuole andare alla label senza confronti, utile nei loop.
 `assembly
 b <label>
 `
+
+# Operazioni sui bit e logici
+Le operazioni sui bit ci permettono di effettuare modifiche ai singoli bit di un registro, come spostarli a sinistra/destra, invertirli, etc...
+
+## not, or, and, xor
+Effettua le operazioni not, or, and, zor, tra un registro e una maschera. La maschera è una sequenza di bit che specificano a quali posizioni si deve effettuare l'operazione logica. I vari operatori hanno funzioni equiparabili a:
+* `NOT` Inverso di tutti i bit (1 diventa 0, 0 diventa 1), non usa una maschera
+* `OR`  Setta ad 1 i bit alle posizioni della maschera, senza modificare gli altri
+* `AND` Prelevare i bit alle posizioni della maschera, oppure controllare se un bit è segnato ad 1 nella posizione segnata nella maschera
+* `XOR` Inverso dei bit alle posizioni della maschera.
+
+il primo elemento del comando sarà la maschera, (tranne nel not), il secondo elemento sarà il registro dove effettuare l'operazione, e dove verrà salvata
+```assembly
+not <registro>
+
+or <registro/numero>, <destinazione>
+and <registro/numero>, <destinazione>
+eor <registro/numero>, <destinazione>
+```
+esempi:
+```assembly
+; d0 = 01100111 (maschera)
+; d1 = 11001100 
+; d2 = 11001100 
+; d3 = 11001100 
+; d4 = 11001100 
+
+not d1
+; d1 = 00110011
+
+or d0, d2
+; d2 = 11101111
+
+and d0, d3
+; d3 = 01000100
+
+eor d0, d4
+; d4 = 10101011
+```
+-----------------------------------
+## lsl 
+logical shift left, sposta tutti i bit di di un registro di tot posizioni a sinistra, le cifre aggiunte saranno uguali a 0.
+Uguale al comando << in C
+```assembly
+lsl <registro/numero>, <destinazione>
+
+; d0 = 01011101 (in binario)
+; d2 = 3 (in decimale)
+lsl d2, d0
+; d0 = 11101000
+```
+## lsr 
+logical shift right, sposta tutti i bit di di un registro di tot posizioni a destra, le cifre aggiunte saranno uguali a 0. Ignora il segno del numero, quindi un numero negativo verrà trattato ugualmente ad uno positivo. 
+Uguale al comando >> in C (undefined behaviour)
+```assembly
+lsr <registro/numero>, <destinazione>
+
+; d0 = 11011101 (in binario)
+; d2 = 3 (in decimale)
+lsr d2, d0
+; d0 = 00011011
+```
+
+## asr / asl 
+arithmetical shift right/left, sposta tutti i bit di di un registro di tot posizioni a destra/sinistra. Tiene conto del segno del numero. Se verso destra, i numeri aggiunti saranno uguali al numero più a sinistra, se verso sinistra, il segno verrà ignorato, ma se c'è un cambio di segno, verrà segnato sul CCR
+
+```assembly
+asr <registro/numero>, <destinazione>
+asl <registro/numero>, <destinazione>
+; d0 = 10010111 (in binario)
+; d2 = 2 (in decimale)
+asr d2, d0
+; d0 = 11100101
+```
+## rol / ror
+rotate left / rotate right. Prendendo per esempio la rotazione a destra, il comando sposterà a destra di un tot numero di bit, e li posizionerà a sinistra (al posto dei bit da aggiungere). Lo stesso vale per rol, ma verso sinistra
+```assembly
+rol <registro/numero>, <destinazione>
+ror <registro/numero>, <destinazione>
+
+; d0 = 01000011
+rol #2, d0
+; d0 = 11010000
+```
