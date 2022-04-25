@@ -224,9 +224,22 @@ Come visto prima nei branch, nel CCR troviamo varie informazioni durante l'esecu
 ```assembly
 comando <destinazione>
 ```
-* ``
-* ``
-* ``
+* `SCC` se non c'è stato riporto (carry clear)
+* `SCS` se c'è stato riport (carry set)
+* `SEQ` se è uguale
+* `SGE` se è maggiore uguale (greater equal)
+* `SGT` se è maggiore (greater)
+* `SHI` se è più grande (higher)
+* `SLE` se è minore uguale (less)
+* `SLS` se è più piccolo o uguale (lower) 
+* `SLT` se è minore 
+* `SMI` se è negativo
+* `SNE` se non è uguale
+* `SPL` se è positivo
+* `SVC` se non c'è stato overflow (overflow clear)
+* `SVS` se c'è stato overflow (overflow set)
+* `SF`  se è falso
+* `SF`  se è vero
 # Operazioni sui bit e logici
 Le operazioni sui bit ci permettono di effettuare modifiche ai singoli bit di un registro, come spostarli a sinistra/destra, invertirli, etc...
 
