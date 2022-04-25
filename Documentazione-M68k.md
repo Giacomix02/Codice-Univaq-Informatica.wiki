@@ -227,12 +227,12 @@ comando <destinazione>
 * `SCC` se non c'è stato riporto (carry clear)
 * `SCS` se c'è stato riport (carry set)
 * `SEQ` se è uguale
-* `SGE` se è maggiore uguale (greater equal)
-* `SGT` se è maggiore (greater)
-* `SHI` se è più grande (higher)
-* `SLE` se è minore uguale (less)
-* `SLS` se è più piccolo o uguale (lower) 
-* `SLT` se è minore 
+* `SGE` se è maggiore uguale (greater or equal) **SIGNED**
+* `SGT` se è maggiore (greater) **SIGNED**
+* `SLE` se è minore uguale (less or equal) **SIGNED**
+* `SLS` se è più piccolo o uguale (lower) **SIGNED**
+* `SLT` se è minore (less) **UNSIGNED**
+* `SHI` se è più grande (higher) **UNSIGNED**
 * `SMI` se è negativo
 * `SNE` se non è uguale
 * `SPL` se è positivo
