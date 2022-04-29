@@ -9,7 +9,7 @@ Possono essere visti come due gruppi da 16 bit, le due half formano una word
 [0000000000000000][0000000000000000]
 ```
 
-Gli operatori come addizione etc possono funzionare sia a 2 operatori che 3 operatori.
+Gli operatori come addizione etc possono funzionare sia a 2 operandi che 3 operandi.
 
 I register general purpose sono:
 ```assembly
@@ -67,9 +67,9 @@ move $s0, $t0
 ```
 
 ## add
-Somma il secondo e terzo operatore e mette il risultato nel primo
+Somma il secondo e terzo operando e mette il risultato nel primo
 
-Solo il terzo operatore può essere un numero
+Solo il terzo operando può essere un numero
 ```assembly
 add <destinazione>, <registro>, <registro/numero>
 add $s0, $t1, 100
