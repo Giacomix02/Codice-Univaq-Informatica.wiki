@@ -230,8 +230,8 @@ comando <destinazione>
 * `SGE` se è maggiore uguale (greater or equal) **SIGNED**
 * `SGT` se è maggiore (greater) **SIGNED**
 * `SLE` se è minore uguale (less or equal) **SIGNED**
-* `SLS` se è più piccolo o uguale (lower) **SIGNED**
-* `SLT` se è minore (less) **UNSIGNED**
+* `SLS` se è più piccolo o uguale (lower) **UNSIGNED**
+* `SLT` se è minore (less) **SIGNED**
 * `SHI` se è più grande (higher) **UNSIGNED**
 * `SMI` se è negativo
 * `SNE` se non è uguale
@@ -239,7 +239,7 @@ comando <destinazione>
 * `SVC` se non c'è stato overflow (overflow clear)
 * `SVS` se c'è stato overflow (overflow set)
 * `SF`  se è falso
-* `SF`  se è vero
+* `ST`  se è vero
 # Operazioni sui bit e logici
 Le operazioni sui bit ci permettono di effettuare modifiche ai singoli bit di un registro, come spostarli a sinistra/destra, invertirli, etc...
 
