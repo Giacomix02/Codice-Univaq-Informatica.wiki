@@ -181,6 +181,7 @@ int name[length];
 //esempio
 int array[4] = {2,1,3,4}; //valori iniziali
 ```
+
 ```c
 /*
  * array1 = { 10, 12, -4, 0, 0, 0, 9 } di dimensione 7
@@ -199,7 +200,8 @@ float array3[ 8 ] = { 0.7f, [ 3 ] = 3.4f, -1.1f };
 
 ```c
 array2 = array3  //ERRORE: gli array non possono essere assegnati
-int array4[ ][ 6 ] = { { 100 }, { 10, 20, 30, 40, 50, 60 }, { 1, 2, 3 } };  //definizione di array bidimensionale (multidimensionale)
+int array4[ ][ 6 ] = { { 100 }, { 10, 20, 30, 40, 50, 60 }, { 1, 2, 3 } };
+//definizione di array bidimensionale (multidimensionale)
 ```
 ***ATTENZIONE*** In un array bidimensionale, o in generale multidimensionale, la prima dimensione può essere omessa, mentre tutte le altre vanno per forza specificate
 ```c
