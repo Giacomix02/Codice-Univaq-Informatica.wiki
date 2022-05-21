@@ -11,6 +11,9 @@ Nome           |  Dimensione
 # Comandi
 ## include
 Include delle librerie esterne ad esempio <stdio.h>
+```c
+include <stdio.h>
+```
 ## define
 È una macro che permette di definire un "alias" ad un pezzo di codice. Quando il programma viene compilato, il compilatore rimpiazza ogni occorrenza dell'alias con il valore definito
 ```c
@@ -83,7 +86,7 @@ int a = 4;  // a = 0000 0100
 a << 1; // a = 0000 1000
 ```
 
-## Cicli
+# Cicli
 
 ## for
 
@@ -170,9 +173,9 @@ Line linea = {
 };
 ```
 
-## Array 
+# Array 
 
-### Moniodimensionali
+## Moniodimensionali
 ```c
 int name[length];
 //esempio
@@ -192,7 +195,7 @@ float array2[ 5 ] = { 2.5f, 5.0f, 1.2f }
 // array3 = { 0.7, 0.0, 0.0, 3.4, -1.1, 0.0, 0.0, 0.0 } di dimensione 8
 float array3[ 8 ] = { 0.7f, [ 3 ] = 3.4f, -1.1f };
 ```
-### Bidimensionali
+## Bidimensionali
 
 ```c
 array2 = array3  //ERRORE: gli array non possono essere assegnati
