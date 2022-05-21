@@ -169,3 +169,85 @@ Line linea = {
     1   //end
 };
 ```
+
+## Array 
+
+### Moniodimensionali
+```c
+int name[length];
+//esempio
+int array[4] = {2,1,3,4}; //valori iniziali
+```
+```c
+/*
+ * array1 = { 10, 12, -4, 0, 0, 0, 9 } di dimensione 7
+ * [ 6 ] = 9  mette 9 nella posizione di indice 6
+ * dell'array
+*/
+int array1[ ] = { 10, 12, -4, [ 6 ] = 9 };
+```
+```c
+// 	array2 = { 2.5, 5.0, 1.2, 0.0, 0.0 } di dimensione 5
+float array2[ 5 ] = { 2.5f, 5.0f, 1.2f }
+// array3 = { 0.7, 0.0, 0.0, 3.4, -1.1, 0.0, 0.0, 0.0 } di dimensione 8
+float array3[ 8 ] = { 0.7f, [ 3 ] = 3.4f, -1.1f };
+```
+### Bidimensionali
+
+```c
+array2 = array3  //ERRORE: gli array non possono essere assegnati
+int array4[ ][ 6 ] = { { 100 }, { 10, 20, 30, 40, 50, 60 }, { 1, 2, 3 } };  //definizione di array bidimensionale (multidimensionale)
+```
+***ATTENZIONE*** In un array bidimensionale, o in generale multidimensionale, la prima dimensione può essere omessa, mentre tutte le altre vanno per forza specificate
+```c
+int array5[ 4 ][ ] = { { 100, 101, 102 }, { 10, 20, 30 }};      //ERRORE: seconda dimensione non specificata
+int array6[  ][ 4 ] = { { 100, 101, 102 }, { 10, 20, 30 }};     //OK
+```
+Per utilizzare dinamicamente un array
+```c
+int array7[2][4] = {{1, 2, 3, 4},{2,3,4,5}};
+    
+    for(int i=0;i<2;i++){
+        printf("\n");
+        for(int j=0;j<4;j++){
+            printf("%d ",array7[i][j]);
+        }
+    }
+```
+
+
+# Puntatori
+I puntatori hanno lo scopo di permettere il passaggio per "reference" di un informazione. Quando per esempio chiamiamo un metodo, possiamo passare come parametro una variabile tramite reference, poi la funzione modificherà ciò che gli è stato passato.
+
+I puntatori vengono usati con 2 caratteri speciali
+
+* `&` per prendere il puntatore di una variabile
+* `*` per accedere ad un puntatore
+
+## Dichiarazione puntatore
+```c
+int nome;
+int *puntatore;
+puntatore = &nome;
+
+//esempio
+int x = 10;
+int *p = &x;
+//in p è salvato il puntatore di x
+```
+
+## Utilizzo puntatore
+Possiamo risalire a cosa punta il puntatore mettendo `*` prima del puntatore, in questo modo, scrivere/leggere il puntatore ha lo stesso effetto di scrivere/leggere cosa punta il puntatore.
+
+```c
+int x = 10;
+int *p = &x;
+
+// p contiene l'indirizzo di x
+
+*p = 20;
+//ora x è uguale a 20
+```
+
+## Puntatori negli array
+
