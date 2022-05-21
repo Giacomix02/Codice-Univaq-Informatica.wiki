@@ -175,7 +175,7 @@ Line linea = {
 
 # Array 
 
-## Moniodimensionali
+## Monodimensionali
 ```c
 int name[length];
 //esempio
