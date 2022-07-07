@@ -6,4 +6,4 @@
 
 [Behavior di C](https://github.com/Giacomix02/Codice-Univaq-Informatica/wiki/Behavior-di-C)
 
-Potrebbero esserci delle discrepanze tra diversi tipi si documentazione, soprattutto se è in fase di aggiornamento. In caso di dubbi controllare [questa](https://github.com/Giacomix02/Codice-Univaq-Informatica/tree/main/LPS/Documentazione) pagina
+Potrebbero esserci delle discrepanze tra diversi tipi di documentazione, soprattutto se è in fase di aggiornamento. In caso di dubbi controllare [questa](https://github.com/Giacomix02/Codice-Univaq-Informatica/tree/main/LPS/Documentazione) pagina
